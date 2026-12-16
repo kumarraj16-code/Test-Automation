@@ -1,0 +1,12 @@
+{
+  "name": "playwright-jenkins-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample Playwright end-to-end tests with a Jenkins pipeline",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
