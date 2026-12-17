@@ -1,33 +1,24 @@
 pipeline {
-    agent {
-        docker {
-            image 'node:22-bookworm'
-        }
-    }
-
-    environment {
-        CI = 'true'
-    }
+    agent any
 
     stages {
-        stage('Install dependencies') {
+        stage('Install Dependencies') {
             steps {
-                sh 'npm ci'
-                sh 'npx playwright install --with-deps chromium'
+                bat 'npm ci'
+                bat 'npx playwright install chromium'
             }
         }
 
-        stage('Run Playwright tests') {
+        stage('Run Playwright Tests') {
             steps {
-                sh 'npm test'
+                bat 'npm test'
             }
         }
     }
 
     post {
         always {
-            junit 'test-results/junit.xml'
-            archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+            junit allowEmptyResults: true, testResults: 'test-results/junit.xml'
         }
     }
 }
